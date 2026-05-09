@@ -1,0 +1,163 @@
+// Version: 1.0.0
+type CustomerId__1015005394 = Nat;
+type Customer__225412617 =
+  {
+    createdAt : Timestamp__301639476;
+    var email : Text;
+    id : CustomerId__1015005394;
+    var name : Text;
+    var phone : Text;
+    var profilePicture : Text;
+    var walletBalance : Float
+  };
+type DriverId__1019565535 = Nat;
+type DriverLocation__366679968 =
+  {
+    driverId : DriverId__1019565535;
+    var location : Location__847735819;
+    updatedAt : Timestamp__301639476;
+    var vehicleType : VehicleType__22477885
+  };
+type DriverRank__132886256 = {#Diamond; #Gold; #Platinum};
+type DriverStatus__154578374 = {#Offline; #OnRide; #Online};
+type Driver__664711945 =
+  {
+    activationCode : Text;
+    var cnic : Text;
+    createdAt : Timestamp__301639476;
+    var dailyEarnings : Float;
+    id : DriverId__1019565535;
+    var name : Text;
+    var phone : Text;
+    var profilePicture : Text;
+    var rank : DriverRank__132886256;
+    var rating : Float;
+    var status : DriverStatus__154578374;
+    var totalRides : Nat;
+    var vehicleNumber : Text;
+    var vehicleType : VehicleType__22477885;
+    var walletBalance : Float;
+    var weeklyEarnings : Float
+  };
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Location__847735819 =
+  {address : Text; latitude : Float; longitude : Float};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NotificationId__307495059 = Nat;
+type NotificationType__338939744 = {#Promo; #Ride; #Wallet};
+type Notification__264708741 =
+  {
+    id : NotificationId__307495059;
+    var isRead : Bool;
+    message : Text;
+    notificationType : NotificationType__338939744;
+    timestamp : Timestamp__301639476;
+    title : Text;
+    userId : Nat;
+    userType : UserType__577466107
+  };
+type PaymentMethod__46913440 = {#Cash; #Easypaisa; #JazzCash; #Wallet};
+type RideId__497358404 = Nat;
+type RideStatus__433751273 =
+  {
+    #Accepted;
+    #Arriving;
+    #Cancelled;
+    #Completed;
+    #InProgress;
+    #Reached;
+    #Searching;
+    #Started
+  };
+type Ride__792755748 =
+  {
+    var completedAt : ?Timestamp__301639476;
+    createdAt : Timestamp__301639476;
+    customerId : CustomerId__1015005394;
+    var distance : Float;
+    var driverId : ?DriverId__1019565535;
+    dropLocation : Location__847735819;
+    var fare : Float;
+    var feedback : ?Text;
+    id : RideId__497358404;
+    otp : Text;
+    var paymentMethod : PaymentMethod__46913440;
+    pickupLocation : Location__847735819;
+    var rating : ?Nat;
+    var status : RideStatus__433751273;
+    vehicleType : VehicleType__22477885
+  };
+type SavedPlace__940428093 =
+  {
+    customerId : CustomerId__1015005394;
+    id : Nat;
+    location : Location__847735819;
+    placeLabel : Text
+  };
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Time__900049286;
+type TransactionId__138870153 = Nat;
+type TransactionType__430720328 = {#Credit; #Debit};
+type UserType__577466107 = {#Customer; #Driver};
+type VehicleType__22477885 = {#Bike; #Car; #PremiumCar; #Rickshaw};
+type WalletTransaction__850303578 =
+  {
+    var amount : Float;
+    description : Text;
+    id : TransactionId__138870153;
+    timestamp : Timestamp__301639476;
+    transactionType : TransactionType__430720328;
+    userId : Nat;
+    userType : UserType__577466107
+  };
+actor {
+  stable customerState : {var nextCustomerId : Nat; var nextPlaceId : Nat};
+  stable customers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Customer__225412617]];
+      var elementIndex : Nat__490723111
+    };
+  stable driverLocations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DriverLocation__366679968]];
+      var elementIndex : Nat__490723111
+    };
+  stable drivers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Driver__664711945]];
+      var elementIndex : Nat__490723111
+    };
+  stable notificationState : {var nextNotificationId : Nat};
+  stable notifications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Notification__264708741]];
+      var elementIndex : Nat__490723111
+    };
+  stable rideState : {var nextRideId : Nat};
+  stable rides :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Ride__792755748]];
+      var elementIndex : Nat__490723111
+    };
+  stable savedPlaces :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SavedPlace__940428093]];
+      var elementIndex : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?WalletTransaction__850303578]];
+      var elementIndex : Nat__490723111
+    };
+  stable walletState : {var nextTransactionId : Nat}
+};

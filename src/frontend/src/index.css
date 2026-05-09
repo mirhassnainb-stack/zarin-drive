@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans", sans-serif;
+    --font-body: "General Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.625rem;
+
+    /* Zarin Drive Gold/Black/White brand palette */
+    --gold: #ffd700;
+    --app-black: #0a0a0a;
+    --gold-border: rgba(255, 215, 0, 0.3);
+    --gold-muted: rgba(255, 215, 0, 0.12);
+
+    /* Light mode OKLCH tokens */
+    --background: 0.97 0 0;
+    --foreground: 0.1 0 0;
+    --card: 0.99 0 0;
+    --card-foreground: 0.1 0 0;
+    --popover: 0.99 0 0;
+    --popover-foreground: 0.1 0 0;
+
+    --primary: 0.83 0.18 90;
+    --primary-foreground: 0.06 0 0;
+
+    --secondary: 0.93 0 0;
+    --secondary-foreground: 0.2 0 0;
+    --muted: 0.93 0 0;
+    --muted-foreground: 0.45 0 0;
+
+    --accent: 0.83 0.18 90;
+    --accent-foreground: 0.06 0 0;
+
+    --destructive: 0.6 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0 0;
+    --input: 0.88 0 0;
+    --ring: 0.83 0.18 90;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.97 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.35 0 0;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.93 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.35 0 0;
+  }
+
+  .dark {
+    /* Dark mode — deep black background, gold accents */
+    --background: 0.08 0 0;
+    --foreground: 0.96 0 0;
+    --card: 0.12 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.15 0 0;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.83 0.18 90;
+    --primary-foreground: 0.06 0 0;
+
+    --secondary: 0.18 0 0;
+    --secondary-foreground: 0.85 0 0;
+    --muted: 0.2 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    --accent: 0.83 0.18 90;
+    --accent-foreground: 0.06 0 0;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.95 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.83 0.18 90;
+
+    --chart-1: 0.49 0.24 264;
+    --chart-2: 0.7 0.17 162;
+    --chart-3: 0.77 0.19 70;
+    --chart-4: 0.63 0.27 304;
+    --chart-5: 0.65 0.25 16;
+
+    --sidebar: 0.12 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.83 0.18 90;
+    --sidebar-primary-foreground: 0.06 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 0.85 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.83 0.18 90;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  /* Urdu font support */
+  [lang="ur"],
+  .font-urdu {
+    font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+    direction: rtl;
+  }
+}
+
+@layer utilities {
+  @font-face {
+    font-family: "General Sans";
+    src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  /* Brand utilities */
+  .text-gold {
+    color: #ffd700;
+  }
+  .border-gold {
+    border-color: #ffd700;
+  }
+  .bg-gold {
+    background-color: #ffd700;
+  }
+  .bg-gold-muted {
+    background-color: rgba(255, 215, 0, 0.12);
+  }
+  .ring-gold {
+    --tw-ring-color: #ffd700;
+  }
+  .shadow-gold {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
+  }
+  .gradient-gold {
+    background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+  }
+  .gradient-gold-subtle {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 215, 0, 0.15) 0%,
+      rgba(255, 215, 0, 0.05) 100%
+    );
+  }
+  .btn-gold {
+    background: #ffd700;
+    color: #0a0a0a;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  .btn-gold:hover {
+    background: #ffc200;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+
+  /* Shadow utilities */
+  .shadow-elevated {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px
+      rgba(0, 0, 0, 0.15);
+  }
+  .shadow-subtle {
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+  }
+  .shadow-card {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px
+      rgba(0, 0, 0, 0.1);
+  }
+
+  /* Status indicators */
+  .status-dot-online {
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+  }
+  .status-dot-offline {
+    width: 10px;
+    height: 10px;
+    background: #6b7280;
+    border-radius: 50%;
+  }
+
+  /* Transition utilities */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Animation utilities */
+  .animate-pulse-subtle {
+    animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+  .animate-search-pulse {
+    animation: search-pulse 1.5s ease-in-out infinite;
+  }
+  .animate-spin-slow {
+    animation: spin-slow 3s linear infinite;
+  }
+  .animate-slide-up {
+    animation: slide-up 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .animate-fade-in {
+    animation: fade-in-anim 0.3s ease-out;
+  }
+  .animate-float-up {
+    animation: float-up 0.6s ease-out;
+  }
+  .animate-bounce-dot {
+    animation: bounce-dot 1.4s ease-in-out infinite;
+  }
+
+  /* Keyframes */
+  @keyframes pulse-subtle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+  @keyframes search-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.08);
+      opacity: 0.8;
+    }
+  }
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes fade-in-anim {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes float-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes bounce-dot {
+    0%,
+    80%,
+    100% {
+      transform: scale(0);
+    }
+    40% {
+      transform: scale(1);
+    }
+  }
+}

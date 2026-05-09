@@ -1,0 +1,25 @@
+{
+  "overview": "Zarin Drive is a complete ride-booking platform for Gwadar, Balochistan. It includes two fully integrated apps — Zarin Drive for customers and Zarin Pro for drivers — with live maps, real-time ride matching, earnings dashboards, and a premium gold/black theme with English/Urdu support.",
+  "features": [
+    "Customer app with live map, ride booking, and vehicle selection",
+    "Driver app with online/offline toggle and incoming ride requests",
+    "7-step ride status progression from search to completion",
+    "Earnings dashboard with commission tracking and rank system",
+    "Payment options: Cash, Wallet, Easypaisa, JazzCash",
+    "English and Urdu language toggle",
+    "Dark and light mode with Gold/Black/White theme",
+    "Shared backend state for rides, drivers, customers, and wallets"
+  ],
+  "category": "transportation",
+  "tags": [
+    "ride-booking",
+    "pakistan",
+    "gwadar",
+    "maps",
+    "driver-app",
+    "customer-app",
+    "urdu",
+    "dark-mode"
+  ],
+  "last_updated": "2026-05-09T14:41:52.921Z"
+}

@@ -1,0 +1,231 @@
+type WalletTransactionPublic = 
+ record {
+   amount: float64;
+   description: text;
+   id: TransactionId;
+   timestamp: Timestamp;
+   transactionType: TransactionType;
+   userId: nat;
+   userType: UserType;
+ };
+type VehicleType = 
+ variant {
+   Bike;
+   Car;
+   PremiumCar;
+   Rickshaw;
+ };
+type UserType = 
+ variant {
+   Customer;
+   Driver;
+ };
+type TransactionType = 
+ variant {
+   Credit;
+   Debit;
+ };
+type TransactionId = nat;
+type Timestamp = int;
+type SavedPlace = 
+ record {
+   customerId: CustomerId;
+   id: nat;
+   location: Location;
+   placeLabel: text;
+ };
+type RideStatus = 
+ variant {
+   Accepted;
+   Arriving;
+   Cancelled;
+   Completed;
+   InProgress;
+   Reached;
+   Searching;
+   Started;
+ };
+type RidePublic = 
+ record {
+   completedAt: opt Timestamp;
+   createdAt: Timestamp;
+   customerId: CustomerId;
+   distance: float64;
+   driverId: opt DriverId;
+   dropLocation: Location;
+   fare: float64;
+   feedback: opt text;
+   id: RideId;
+   otp: text;
+   paymentMethod: PaymentMethod;
+   pickupLocation: Location;
+   rating: opt nat;
+   status: RideStatus;
+   vehicleType: VehicleType;
+ };
+type RideId = nat;
+type PaymentMethod = 
+ variant {
+   Cash;
+   Easypaisa;
+   JazzCash;
+   Wallet;
+ };
+type NotificationType = 
+ variant {
+   Promo;
+   Ride;
+   Wallet;
+ };
+type NotificationPublic = 
+ record {
+   id: NotificationId;
+   isRead: bool;
+   message: text;
+   notificationType: NotificationType;
+   timestamp: Timestamp;
+   title: text;
+   userId: nat;
+   userType: UserType;
+ };
+type NotificationId = nat;
+type LoginDriverRequest = 
+ record {
+   activationCode: text;
+   phone: text;
+ };
+type LoginCustomerRequest = 
+ record {
+   password: text;
+   phone: text;
+ };
+type Location = 
+ record {
+   address: text;
+   latitude: float64;
+   longitude: float64;
+ };
+type FareEstimate = 
+ record {
+   estimatedDistance: float64;
+   estimatedEta: nat;
+   estimatedFare: float64;
+   nearbyDrivers: nat;
+   vehicleType: VehicleType;
+ };
+type DriverStatus = 
+ variant {
+   Offline;
+   OnRide;
+   Online;
+ };
+type DriverRank = 
+ variant {
+   Diamond;
+   Gold;
+   Platinum;
+ };
+type DriverPublic = 
+ record {
+   cnic: text;
+   createdAt: Timestamp;
+   dailyEarnings: float64;
+   id: DriverId;
+   name: text;
+   phone: text;
+   profilePicture: text;
+   rank: DriverRank;
+   rating: float64;
+   status: DriverStatus;
+   totalRides: nat;
+   vehicleNumber: text;
+   vehicleType: VehicleType;
+   walletBalance: float64;
+   weeklyEarnings: float64;
+ };
+type DriverLocationPublic = 
+ record {
+   driverId: DriverId;
+   location: Location;
+   updatedAt: Timestamp;
+   vehicleType: VehicleType;
+ };
+type DriverId = nat;
+type DriverEarnings = 
+ record {
+   commission: float64;
+   daily: float64;
+   driverId: DriverId;
+   netEarnings: float64;
+   weekly: float64;
+ };
+type CustomerPublic = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   id: CustomerId;
+   name: text;
+   phone: text;
+   profilePicture: text;
+   walletBalance: float64;
+ };
+type CustomerId = nat;
+type CreateCustomerRequest = 
+ record {
+   email: text;
+   name: text;
+   password: text;
+   phone: text;
+ };
+type BookRideRequest = 
+ record {
+   customerId: CustomerId;
+   dropLocation: Location;
+   paymentMethod: PaymentMethod;
+   pickupLocation: Location;
+   vehicleType: VehicleType;
+ };
+service : {
+  acceptRide: (rideId: RideId, driverId: DriverId) -> (bool);
+  addCustomerWalletBalance: (id: CustomerId, amount: float64) -> (bool);
+  addNotification: (userId: nat, userType: UserType, title: text, message:
+   text, notificationType: NotificationType) -> (NotificationPublic);
+  addSavedPlace: (customerId: CustomerId, placeLabel: text, location:
+   Location) -> (SavedPlace);
+  bookRide: (req: BookRideRequest) -> (RidePublic);
+  completeRide: (id: RideId, fare: float64) -> (opt RidePublic);
+  createCustomer: (req: CreateCustomerRequest) -> (CustomerPublic);
+  deductWalletBalance: (userId: nat, amount: float64) -> (bool);
+  estimateFare: (pickup: Location, drop: Location, vehicleType: VehicleType,
+   nearbyDrivers: nat) -> (FareEstimate) query;
+  getActiveRide: (customerId: CustomerId) -> (opt RidePublic) query;
+  getActiveRides: () -> (vec RidePublic) query;
+  getAllOnlineDriverLocations: () -> (vec DriverLocationPublic) query;
+  getCustomer: (id: CustomerId) -> (opt CustomerPublic) query;
+  getCustomerRides: (customerId: CustomerId) -> (vec RidePublic) query;
+  getDriver: (id: DriverId) -> (opt DriverPublic) query;
+  getDriverEarnings: (id: DriverId) -> (opt DriverEarnings) query;
+  getDriverRides: (driverId: DriverId) -> (vec RidePublic) query;
+  getNotifications: (userId: nat, userType: UserType) ->
+   (vec NotificationPublic) query;
+  getOnlineDriversByType: (vehicleType: VehicleType) ->
+   (vec DriverPublic) query;
+  getRide: (id: RideId) -> (opt RidePublic) query;
+  getRideHistory: (userId: nat, userType: UserType) -> (vec RidePublic) query;
+  getSavedPlaces: (customerId: CustomerId) -> (vec SavedPlace) query;
+  getTransactionHistory: (userId: nat, userType: UserType) ->
+   (vec WalletTransactionPublic) query;
+  getWalletBalance: (userId: nat, userType: UserType) -> (float64) query;
+  getWalletTransactions: (userId: nat, userType: UserType) ->
+   (vec WalletTransactionPublic) query;
+  loginCustomer: (req: LoginCustomerRequest) -> (opt CustomerPublic);
+  loginDriver: (req: LoginDriverRequest) -> (opt DriverPublic);
+  markNotificationRead: (id: NotificationId) -> (bool);
+  rateRide: (id: RideId, rating: nat, feedback: opt text) -> (bool);
+  rejectRide: (rideId: RideId, _driverId: DriverId) -> (bool);
+  topUpWallet: (userId: nat, userType: UserType, amount: float64) -> (bool);
+  updateDriverLocation: (driverId: DriverId, location: Location) -> ();
+  updateDriverStatus: (id: DriverId, status: DriverStatus) -> (bool);
+  updateRideStatus: (id: RideId, status: RideStatus, driverId:
+   opt DriverId) -> (bool);
+}
